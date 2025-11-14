@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess What? - Gateway to Insights</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Import font Bangers dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Bangers', cursive;
+            background-color: #000;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: linear-gradient(45deg, #000046, #1CB5E0);
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+            opacity: 0.95;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Bangers', cursive;
+            font-weight: normal;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #FF4500;
+            text-shadow: 0 0 5px #FF4500;
+        }
+
+        a {
+            color: #FF4500;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #fff;
+        }
+
+        /* Header */
+        header {
+            background-color: transparent;
+            padding: 30px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        header.scrolled {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px 0;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Bangers', cursive;
+            font-size: 2.2em;
+            font-weight: normal;
+            color: #fff;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 200px 0 150px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 6em;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px #FF4500;
+        }
+
+        .hero p {
+            font-family: 'Bangers', cursive;
+            font-size: 1.4em;
+            margin-bottom: 50px;
+            color: #eee;
+            text-shadow: 0 0 5px #000;
+        }
+
+        .hero a {
+            font-family: 'Bangers', cursive;
+            display: inline-block;
+            padding: 20px 40px;
+            background-color: rgba(255, 69, 0, 0.8);
+            color: #fff;
+            border-radius: 40px;
+            margin: 0 15px;
+            font-size: 1.3em;
+        }
+
+        .hero a:hover {
+            background-color: #fff;
+            color: #FF4500;
+        }
+
+        /* Section */
+        section {
+            padding: 120px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        section h2 {
+            font-family: 'Bangers', cursive;
+            font-size: 4em;
+            text-align: center;
+            margin-bottom: 50px;
+            text-shadow: 0 0 10px #FF4500;
+        }
+
+        /* Misi */
+        .mission ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mission li {
+            font-family: 'Bangers', cursive;
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+            color: #ddd;
+            font-size: 1.3em;
+        }
+
+        .mission li:before {
+            content: "\f0da";
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #FF4500;
+            text-shadow: 0 0 5px #FF4500;
+        }
+
+        /* Tokenomic */
+        .tokenomic ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tokenomic li {
+            font-family: 'Bangers', cursive;
+            margin-bottom: 15px;
+            color: #eee;
+            font-size: 1.4em;
+        }
+
+        /* Roadmap */
+        .roadmap ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .roadmap li {
+            font-family: 'Bangers', cursive;
+            margin-bottom: 15px;
+            color: #eee;
+            font-size: 1.4em;
+        }
+
+        /* FAQ */
+        .faq dt {
+            font-family: 'Bangers', cursive;
+            font-weight: normal;
+            margin-top: 30px;
+            color: #eee;
+            font-size: 1.5em;
+        }
+
+        .faq dd {
+            font-family: 'Bangers', cursive;
+            margin-bottom: 30px;
+            color: #ddd;
+            font-size: 1.3em;
+        }
+
+        /* Footer */
+        footer {
+            background-color: transparent;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 1.3em;
+            color: #eee;
+            backdrop-filter: blur(5px);
+        }
+
+        footer p {
+            margin-bottom: 20px;
+        }
+
+        footer a {
+            margin: 0 10px;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav ul {
+                margin-top: 20px;
+                flex-direction: column;
+            }
+
+            nav li {
+                margin-left: 0;
+                margin-bottom: 10px;
+            }
+
+            .hero h1 {
+                font-size: 4em;
+            }
+
+            .hero p {
+                font-size: 1.2em;
+            }
+
+            .hero a {
+                padding: 15px 30px;
+                font-size: 1.1em;
+            }
+
+            section h2 {
+                font-size: 3em;
+            }
+        }
+
+        /* Gaya Tambahan untuk Tampilan Lebih Baik */
+        .container p {
+            font-family: 'Bangers', cursive;
+            font-size: 1.4em;
+            line-height: 2;
+        }
+    </style>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Guess What?</div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1 class="fade-in">Guess What?</h1>
+            <p class="fade-in">Gateway to Insights - Predicting the Future, Today.</p>
+            <a href="https://x.com/guesswhatfun" target="_blank"><i class="fab fa-twitter"></i> X Community</a>
+            <a href="https://opensea.io/collection/guess-what-premium-nft-753397980/overview" class="fade-in"><i class="fas fa-coins"></i> MINT NFT NOW (Limited 3333)</a>
+        </div>
+    </section>
+
+    <section id="vision">
+        <div class="container">
+            <h2>Vision</h2>
+            <p>Disrupting the traditional financial landscape with a decentralized market prediction platform powered by quantum algorithms and collective intelligence. Becoming the inevitable oracle for the future. We see a world where everyone has access to accurate insights and can make smarter decisions, and Guess What? is the bridge to that world.</p>
+        </div>
+    </section>
+
+    <section id="mission">
+        <div class="container">
+            <h2>Mission</h2>
+            <ul>
+                <li>Leveraging the power of quantum computing to develop predictive algorithms that surpass the limits of human capabilities.</li>
+                <li>Creating an ecosystem that connects visionaries, analytics, and investors through a decentralized neural network.</li>
+                <li>Driving innovation in finance by providing infrastructure that enables more accurate predictions, faster transactions, and fairer opportunities.</li>
+                <li>Identifying and capitalizing on hidden market opportunities through in-depth data analysis and predictive modeling.</li>
+                <li>Building a transparent, autonomous, and manipulation-resistant system where truth is the ultimate currency.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="tokenomic">
+        <div class="container">
+            <h2>Tokenomic</h2>
+            <ul>
+                <li><strong>Token:</strong> GWT - Gateway to Insights</li>
+                <li><strong>Total Supply:</strong> 1,000,000,000 (1B) GWT - Deflation is the future.</li>
+                <li><strong>NFT:</strong> Limited edition of 3333 NFTs providing exclusive access and additional benefits.</li>
+                <li><strong>Architecture:</strong> Designed with a self-destruct protocol to ensure scarcity and long-term value. Unused tokens will be burned periodically to increase the value of circulating tokens.</li>
+                <li><strong>Distribution:</strong>
+                    <ul>
+                        <li>30% - Reserved for innovators and core contributors: This includes developers, researchers, and community members who make significant contributions to the platform.</li>
+                        <li>20% - Sold through a limited offering to daring visionaries: This offering will be available to those who have a strong belief in the project's vision and are willing to support it financially.</li>
+                        <li>30% - Distributed through Airdrop algorithms to seekers of truth (10% specifically for NFT holders): This Airdrop is designed to reach individuals who are actively seeking new insights and information.</li>
+                        <li>20% - Locked in smart contracts for ecosystem development and expansion: This fund will be used for the development of new features, strategic partnerships, and platform marketing.</li>
+                    </ul>
+                </li>
+                <li><strong>Utility:</strong>
+                    <ul>
+                        <li>Access to predictions powered by quantum algorithms.</li>
+                        <li>Governance rights to shape the future of the market.</li>
+                        <li>Staking to gain power over the market neural network.</li>
+                        <li>Discounts for those who dare to use GWT.</li>
+                        <li>Minting NFTs that change reality.</li>
+                        <li>NFTs provide exclusive access to premium features, a dedicated community, and Airdrop allocation.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="roadmap">
+        <div class="container">
+            <h2>Roadmap</h2>
+            <ul>
+                <li><strong>Current:</strong> Building the technological and community foundation. Starting with:
+                    <ul>
+                        <li><a href="https://x.com/guesswhatfun" target="_blank"><i class="fab fa-twitter"></i> X Community</a>: Follow us for the latest updates and in-depth discussions.</li>
+                        <li><strong>Mint NFT:</strong> Get one of 3333 exclusive NFTs to gain additional benefits, including Airdrop allocation.</li>
+                    </ul>
+                </li>
+                <li><strong>Future:</strong> Changing the way the world predicts and invests.
+                    <ul>
+                        <li>Q3 2025: Activating quantum algorithms: Integration of quantum technology for more accurate predictions.</li>
+                        <li>Q4 2025: Launching a decentralized market neural network: Creating a collaborative ecosystem for deeper insights.</li>
+                        <li>Q4 2025: Minting NFTs that unlock new realities: Tokenizing predictions and insights for easier trading.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="container">
+            <h2>FAQ</h2>
+            <dl>
+                <dt>What is Guess What?</dt>
+                <dd>Guess What? is a decentralized market prediction platform that uses quantum algorithms to provide accurate insights.</dd>
+
+                <dt>How do GWT tokens work?</dt>
+                <dd>GWT tokens are used to access premium predictions, participate in governance, stake, and mint NFTs.</dd>
+
+                <dt>How can I get GWT tokens?</dt>
+                <dd>GWT tokens can be obtained through limited offerings, airdrops, and by participating in the ecosystem.</dd>
+
+                <dt>What are the benefits of owning a Guess What NFT?</dt>
+                <dd>Guess What NFTs provide exclusive access to premium features, a dedicated community, and Airdrop allocation of 10% of the total supply.</dd>
+            </dl>
+        </div>
+    </section>
+
+    <section id="mint-nft">
+        <div class="container">
+            <h2>Mint NFT: Artifacts of the Future (Limited 3333)</h2>
+            <p>Creating NFTs that represent new economic predictions, insights, and artifacts. Each NFT is a key to unlocking new layers of market understanding. Get one of 3333 exclusive NFTs and join the elite community of visionaries. Enjoy exclusive Airdrop allocations only for NFT holders. Fees paid with GWT and belief.</p>
+        </div>
+    </section>
+
+    <section id="airdrop">
+        <div class="container">
+            <h2>Airdrop: Spreading the Truth</h2>
+            <p>Distributing GWT to those who dare to question existing narratives. 10% allocation of the total supply is reserved specifically for NFT holders as a token of appreciation for their support. Criteria: Dare to think outside existing boundaries, defy lies, and seek truth. Method: Decentralized Airdrop algorithms that reward the brave.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>
+                <a href="#vision">Vision</a> |
+                <a href="#mission">Mission</a> |
+                <a href="#tokenomic">Tokenomic</a> |
+                <a href="#roadmap">Roadmap</a> |
+                <a href="#faq">FAQ</a> |
+                <a href="#mint-nft">Mint NFT</a> |
+                <a href="#airdrop">Airdrop</a>
+            </p>&copy; 2025 Guess What?. Not just a platform, but a movement.
+        </div>
+    </footer>
+</body>
+</html>
